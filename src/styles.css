@@ -1,0 +1,126 @@
+/* Минимальные собственные стили для CinemaPlus */
+
+body {
+  background: #0f172a;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Карточки фильмов */
+.movie-card {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+}
+
+.movie-card .card-title {
+  font-size: 1.25rem;
+}
+
+.movie-card img {
+  height: 400px;
+  object-fit: cover;
+}
+
+/* Постер фильма на странице фильма */
+.movie-poster {
+  max-height: 500px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Шапка */
+.header {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Подвал */
+.footer {
+  border-top: 1px solid #334155;
+}
+
+.footer a:hover {
+  color: #e50914 !important;
+}
+
+/* Ссылки в карточках */
+.card-footer .btn {
+  transition: background 0.3s;
+}
+
+.card-footer .btn:hover {
+  background: #b8070f;
+}
+
+/* Форма регистрации */
+.form-control,
+.form-select {
+  background: #334155;
+  border: 1px solid #475569;
+  color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #475569;
+  border-color: #e50914;
+  color: white;
+  box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+}
+
+/* Карточка с формой */
+.card.bg-dark {
+  border: 1px solid #334155;
+}
+
+/* Бейджи избранного */
+.badge {
+  transition: transform 0.2s;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .movie-card img {
+    height: 300px;
+  }
+
+  .navbar-brand img {
+    height: 40px;
+  }
+
+  .movie-poster {
+    max-height: 300px;
+  }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 480px) {
+  .movie-card img {
+    height: 250px;
+  }
+
+  .display-1 {
+    font-size: 4rem;
+  }
+}

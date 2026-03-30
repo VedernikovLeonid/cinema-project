@@ -1,0 +1,39 @@
+{
+  "name": "cinema-project",
+  "version": "1.0.0",
+  "description": "Онлайн-кинотеатр CinemaPlus - лабораторная работа №4",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"json-server --watch db.json --port 3001\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "json-server --watch db.json --port 3001",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write \"src/**/*.{js,ts,css,html}\""
+  },
+  "keywords": [
+    "cinema",
+    "bootstrap",
+    "vite",
+    "typescript",
+    "json-server"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1"
+  },
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.10",
+    "concurrently": "^9.1.2",
+    "eslint": "^10.1.0",
+    "globals": "^17.4.0",
+    "json-server": "^1.0.0-beta.3",
+    "prettier": "^3.8.1",
+    "typescript": "^5.8.2",
+    "vite": "^8.0.3"
+  }
+}

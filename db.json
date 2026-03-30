@@ -1,0 +1,88 @@
+{
+  "genres": [
+    {
+      "id": 1,
+      "name": "Фантастика"
+    },
+    {
+      "id": 2,
+      "name": "Боевик"
+    },
+    {
+      "id": 3,
+      "name": "Драма"
+    },
+    {
+      "id": 4,
+      "name": "Комедия"
+    },
+    {
+      "id": 5,
+      "name": "Ужасы"
+    }
+  ],
+  "directors": [
+    {
+      "id": 1,
+      "name": "Кристофер Нолан",
+      "birthYear": 1970,
+      "nationality": "Британско-американский"
+    },
+    {
+      "id": 2,
+      "name": "Лана Вачовски",
+      "birthYear": 1965,
+      "nationality": "Американский"
+    },
+    {
+      "id": 3,
+      "name": "Лилли Вачовски",
+      "birthYear": 1967,
+      "nationality": "Американский"
+    },
+    {
+      "id": 4,
+      "name": "Джеймс Кэмерон",
+      "birthYear": 1954,
+      "nationality": "Канадский"
+    },
+    {
+      "id": 5,
+      "name": "Квентин Тарантино",
+      "birthYear": 1963,
+      "nationality": "Американский"
+    }
+  ],
+  "movies": [
+    {
+      "id": 1,
+      "title": "Интерстеллар",
+      "genre_id": 1,
+      "director_id": 1,
+      "year": 2014,
+      "description": "Фантастический фильм о путешествиях через червоточину",
+      "poster": "Interstellar_2014.jpg",
+      "rating": 8.6
+    },
+    {
+      "id": 2,
+      "title": "Матрица",
+      "genre_id": 1,
+      "director_id": 2,
+      "year": 1999,
+      "description": "Хакер Нео узнаёт, что его мир — это симуляция",
+      "poster": "Матрица.jpg",
+      "rating": 8.7
+    },
+    {
+      "id": 3,
+      "title": "Аватар",
+      "genre_id": 1,
+      "director_id": 4,
+      "year": 2009,
+      "description": "Солдат на планете Пандора оказывается между интересами людей и нави",
+      "poster": "avatar.jpg",
+      "rating": 7.9
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CinemaPlus - Главная</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header bg-dark py-3">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+          <a
+            class="navbar-brand d-flex align-items-center gap-2"
+            href="index.html"
+          >
+            <img src="Логотип.png" alt="Логотип CinemaPlus" height="60" />
+            <span class="text-danger fw-bold">CinemaPlus</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">
+                  <i class="bi bi-house-door"></i> Главная
+                </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="catalog.html"
+                  data-bs-toggle="dropdown"
+                >
+                  <i class="bi bi-film"></i> Каталог
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li>
+                    <a class="dropdown-item" href="catalog.html#interstellar"
+                      >Интерстеллар</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="catalog.html#matrix"
+                      >Матрица</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="catalog.html#avatar"
+                      >Аватар</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="register.html">
+                  <i class="bi bi-person-plus"></i> Регистрация
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="profile.html">
+                  <i class="bi bi-person-circle"></i> Профиль
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container my-4">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="text-danger mb-4">
+            <i class="bi bi-star-fill"></i> Главная
+          </h1>
+          <p class="lead">Добро пожаловать в онлайн-кинотеатр CinemaPlus!</p>
+
+          <h2 class="text-danger mt-5 mb-3">
+            <i class="bi bi-fire"></i> Популярные фильмы
+          </h2>
+          <div
+            class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 movie-list"
+          >
+            <div class="col">
+              <div class="card h-100 movie-card">
+                <img
+                  src="Interstellar_2014.jpg"
+                  class="card-img-top"
+                  alt="Интерстеллар"
+                />
+                <div class="card-body">
+                  <h3 class="card-title text-danger">Интерстеллар</h3>
+                  <p class="card-text">
+                    <strong><i class="bi bi-tags"></i> Жанр:</strong>
+                    фантастика<br />
+                    <strong><i class="bi bi-calendar"></i> Год:</strong>
+                    2014<br />
+                    <strong
+                      ><i class="bi bi-camera-reels"></i> Режиссёр:</strong
+                    >
+                    Кристофер Нолан
+                  </p>
+                  <p class="card-text">
+                    Фантастический фильм о путешествиях через червоточину...
+                  </p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                  <a href="movie.html?film=interstellar" class="btn btn-danger">
+                    <i class="bi bi-info-circle"></i> Подробнее
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 movie-card">
+                <img src="avatar.jpg" class="card-img-top" alt="Аватар" />
+                <div class="card-body">
+                  <h3 class="card-title text-danger">Аватар</h3>
+                  <p class="card-text">
+                    <strong><i class="bi bi-tags"></i> Жанр:</strong>
+                    фантастика<br />
+                    <strong><i class="bi bi-calendar"></i> Год:</strong>
+                    2009<br />
+                    <strong
+                      ><i class="bi bi-camera-reels"></i> Режиссёр:</strong
+                    >
+                    Джеймс Кэмерон
+                  </p>
+                  <p class="card-text">
+                    Солдат на планете Пандора оказывается между интересами
+                    людей...
+                  </p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                  <a href="movie.html?film=avatar" class="btn btn-danger">
+                    <i class="bi bi-info-circle"></i> Подробнее
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 movie-card">
+                <img src="Матрица.jpg" class="card-img-top" alt="Матрица" />
+                <div class="card-body">
+                  <h3 class="card-title text-danger">Матрица</h3>
+                  <p class="card-text">
+                    <strong><i class="bi bi-tags"></i> Жанр:</strong>
+                    фантастика<br />
+                    <strong><i class="bi bi-calendar"></i> Год:</strong>
+                    1999<br />
+                    <strong
+                      ><i class="bi bi-camera-reels"></i> Режиссёры:</strong
+                    >
+                    Лана и Лилли Вачовски
+                  </p>
+                  <p class="card-text">
+                    Хакер Нео узнаёт, что его мир — это симуляция...
+                  </p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                  <a href="movie.html?film=matrix" class="btn btn-danger">
+                    <i class="bi bi-info-circle"></i> Подробнее
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer bg-dark py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <h3 class="text-danger">
+              <i class="bi bi-telephone"></i> Контакты
+            </h3>
+            <p><i class="bi bi-phone"></i> +7 (999) 123-45-67</p>
+            <p><i class="bi bi-envelope"></i> info@cinemaplus.ru</p>
+            <p><i class="bi bi-geo-alt"></i> Москва, ул. Кино, д. 1</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h3 class="text-danger">
+              <i class="bi bi-clock"></i> Время работы
+            </h3>
+            <p>Круглосуточно</p>
+            <p>Поддержка: 24/7</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h3 class="text-danger">
+              <i class="bi bi-share"></i> Социальные сети
+            </h3>
+            <div class="social-links d-flex gap-3 mt-2">
+              <a href="#" class="text-white fs-4"
+                ><i class="bi bi-tiktok"></i
+              ></a>
+              <a href="#" class="text-white fs-4"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="text-white fs-4"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="#" class="text-white fs-4"><i class="bi bi-vk"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
