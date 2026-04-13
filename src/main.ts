@@ -1,10 +1,16 @@
 import { MovieService } from './services/movieService.js';
 import { renderMovieCard, showToast, showConfirmDialog } from './ui/movieUI.js';
-import type { MovieWithRelations } from './types/models.js';
+import type { MovieWithRelations, ID } from './types/models.js';
 
 /**
  * Главное приложение CinemaPlus
  * Управляет CRUD операциями с фильмами
+ * 
+ * Связи:
+ * - movies <-> genres: один-ко-многим
+ * - movies <-> directors: один-ко-многим
+ * - movies <-> actors: многие-ко-многим (через movie_actors)
+ * - movies <-> awards: один-к-одному
  */
 class CinemaApp {
   private movieService: MovieService;
@@ -29,7 +35,11 @@ class CinemaApp {
   private async loadData(): Promise<void> {
     try {
       this.movies = await this.movieService.getAllMoviesWithRelations();
-      console.log('Данные загружены:', { movies: this.movies.length });
+      console.log('Данные загружены:', {
+        movies: this.movies.length,
+        actors: this.movies.reduce((sum, m) => sum + (m.actors?.length || 0), 0),
+        awards: this.movies.filter((m) => m.award).length,
+      });
     } catch (error) {
       console.error('Ошибка загрузки данных:', error);
       showToast('Ошибка загрузки данных. Проверьте, запущен ли JSON сервер.', 'error');
@@ -46,13 +56,14 @@ class CinemaApp {
     });
 
     // Делегирование событий для кнопок удаления
-    document.querySelector('.movie-list')?.addEventListener('click', (e) => {
+    document.querySelector('.movie-list')?.addEventListener('click', async (e) => {
       const target = e.target as HTMLElement;
-      const deleteBtn = target.closest('.btn-delete') as HTMLElement;
+      const deleteBtn = target.closest('.btn-delete');
 
-      if (deleteBtn) {
-        const id = parseInt(deleteBtn.dataset.id || '0', 10);
-        this.confirmDelete(id);
+      if (deleteBtn instanceof HTMLElement) {
+        const id = deleteBtn.getAttribute('data-id');
+        if (!id) return;
+        await this.confirmDelete(id);
       }
     });
   }
@@ -96,7 +107,7 @@ class CinemaApp {
   /**
    * Подтверждение удаления
    */
-  private async confirmDelete(id: number): Promise<void> {
+  private async confirmDelete(id: ID): Promise<void> {
     const movie = this.movies.find((m) => m.id === id);
     if (!movie) return;
 
@@ -110,10 +121,7 @@ class CinemaApp {
     }
   }
 
-  /**
-   * Удаление фильма
-   */
-  private async deleteMovie(id: number): Promise<void> {
+  private async deleteMovie(id: ID): Promise<void> {
     try {
       await this.movieService.deleteMovie(id);
       this.movies = this.movies.filter((m) => m.id !== id);

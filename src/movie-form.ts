@@ -1,6 +1,6 @@
 import { MovieService } from './services/movieService.js';
 import { renderMovieForm, showToast } from './ui/movieUI.js';
-import type { MovieWithRelations, Genre, Director } from './types/models.js';
+import type { MovieWithRelations, Genre, Director, Actor, Award, ID } from './types/models.js';
 
 /**
  * Приложение для страницы формы фильма
@@ -9,8 +9,10 @@ class MovieFormApp {
   private movieService: MovieService;
   private genres: Genre[] = [];
   private directors: Director[] = [];
+  private actors: Actor[] = [];
+  private awards: Award[] = [];
   private isEditMode: boolean = false;
-  private editingMovieId: number | null = null;
+  private editingMovieId: ID | null = null;
 
   constructor() {
     this.movieService = new MovieService();
@@ -30,9 +32,11 @@ class MovieFormApp {
    */
   private async loadData(): Promise<void> {
     try {
-      [this.genres, this.directors] = await Promise.all([
+      [this.genres, this.directors, this.actors, this.awards] = await Promise.all([
         this.movieService.getAllGenres(),
         this.movieService.getAllDirectors(),
+        this.movieService.getAllActors(),
+        this.movieService.getAllAwards(),
       ]);
     } catch (error) {
       console.error('Ошибка загрузки данных:', error);
@@ -49,8 +53,8 @@ class MovieFormApp {
 
     if (editId) {
       this.isEditMode = true;
-      this.editingMovieId = parseInt(editId, 10);
-      this.loadMovieForEdit(this.editingMovieId);
+      this.editingMovieId = editId; // строковый ID
+      this.loadMovieForEdit(editId);
     } else {
       this.renderForm();
     }
@@ -59,13 +63,11 @@ class MovieFormApp {
   /**
    * Загрузка фильма для редактирования
    */
-  private async loadMovieForEdit(id: number): Promise<void> {
+  private async loadMovieForEdit(id: ID): Promise<void> {
     try {
       const movie = await this.movieService.getMovieWithRelations(id);
       if (movie) {
         this.renderForm(movie);
-        document.getElementById('formTitle')!.innerHTML =
-          '<i class="bi bi-pencil"></i> Редактировать фильм';
         document.title = `CinemaPlus - Редактировать: ${movie.title}`;
       } else {
         showToast('Фильм не найден', 'error');
@@ -85,7 +87,13 @@ class MovieFormApp {
   private renderForm(movie?: MovieWithRelations): void {
     const formContainer = document.getElementById('movieFormContainer');
     if (formContainer) {
-      formContainer.innerHTML = renderMovieForm(this.genres, this.directors, movie);
+      formContainer.innerHTML = renderMovieForm(
+        this.genres,
+        this.directors,
+        this.actors,
+        this.awards,
+        movie
+      );
     }
   }
 
@@ -116,10 +124,17 @@ class MovieFormApp {
       return;
     }
 
+    // Собрать выбранных актёров (строковые ID)
+    const selectedActors: ID[] = [];
+    document.querySelectorAll('.actor-checkbox:checked').forEach((checkbox) => {
+      selectedActors.push((checkbox as HTMLInputElement).value);
+    });
+
     const formData = {
       title: (document.getElementById('movieTitle') as HTMLInputElement).value.trim(),
       genre_id: (document.getElementById('movieGenre') as HTMLSelectElement).value,
       director_id: (document.getElementById('movieDirector') as HTMLSelectElement).value,
+      award_id: (document.getElementById('movieAward') as HTMLSelectElement).value || null,
       year: (document.getElementById('movieYear') as HTMLInputElement).value,
       description: (document.getElementById('movieDescription') as HTMLTextAreaElement).value.trim(),
       poster: (document.getElementById('moviePoster') as HTMLInputElement).value.trim(),
@@ -139,12 +154,14 @@ class MovieFormApp {
 
     const movieData = {
       title: formData.title,
-      genre_id: parseInt(formData.genre_id, 10),
-      director_id: parseInt(formData.director_id, 10),
+      genre_id: formData.genre_id, // строковый ID
+      director_id: formData.director_id, // строковый ID
+      award_id: formData.award_id || null,
       year,
       description: formData.description,
       poster: formData.poster || 'Логотип.png',
       rating: formData.rating ? parseFloat(formData.rating) : 0,
+      actor_ids: selectedActors,
     };
 
     try {

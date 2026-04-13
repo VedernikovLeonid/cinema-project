@@ -18,7 +18,12 @@ main {
     transform 0.3s,
     box-shadow 0.3s;
   background: #1e293b;
-  border: 1px solid #334155;
+  border: 1px solid #6b6c6d;
+  color: #e2e8f0;
+}
+
+.movie-card .card-text {
+  color: #e2e8f0;
 }
 
 .movie-card:hover {
@@ -87,7 +92,7 @@ main {
 
 /* Карточка с формой */
 .card.bg-dark {
-  border: 1px solid #334155;
+  border: 1px solid #e1e1e1;
 }
 
 /* Бейджи избранного */

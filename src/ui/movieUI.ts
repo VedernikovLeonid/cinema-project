@@ -1,16 +1,18 @@
-import type { MovieWithRelations, Genre, Director } from '../types/models.js';
+import type { MovieWithRelations, Genre, Director, Actor, Award, ID } from '../types/models.js';
 
 /**
  * Интерфейс для данных формы фильма
  */
 export interface MovieFormData {
   title: string;
-  genre_id: number;
-  director_id: number;
+  genre_id: ID;
+  director_id: ID;
+  award_id: ID | null;
   year: number;
   description: string;
   poster: string;
   rating: number;
+  actor_ids: ID[];
 }
 
 /**
@@ -20,6 +22,9 @@ export function renderMovieCard(movie: MovieWithRelations): string {
   const posterUrl = movie.poster.startsWith('http')
     ? movie.poster
     : movie.poster;
+
+  const actorsList = movie.actors?.map((a) => a.name).join(', ') || 'Не указаны';
+  const awardInfo = movie.award?.title || 'Нет наград';
 
   return `
     <div class="col">
@@ -38,7 +43,11 @@ export function renderMovieCard(movie: MovieWithRelations): string {
             <strong><i class="bi bi-calendar"></i> Год:</strong>
             ${movie.year}<br />
             <strong><i class="bi bi-camera-reels"></i> Режиссёр:</strong>
-            ${movie.director?.name || 'Не указан'}
+            ${movie.director?.name || 'Не указан'}<br />
+            <strong><i class="bi bi-people"></i> Актёры:</strong>
+            ${actorsList}<br />
+            <strong><i class="bi bi-trophy"></i> Награда:</strong>
+            ${awardInfo}
           </p>
           <p class="card-text">
             ${movie.description}
@@ -63,10 +72,10 @@ export function renderMovieCard(movie: MovieWithRelations): string {
 /**
  * Шаблон опции для select
  */
-export function renderOption<T extends { id: number; name: string }>(
+export function renderOption<T extends { id: ID; name: string }>(
   item: T,
-  selectedId?: number
-): string {
+  selectedId?: ID
+): string {3
   const selected = item.id === selectedId ? 'selected' : '';
   return `<option value="${item.id}" ${selected}>${item.name}</option>`;
 }
@@ -74,7 +83,7 @@ export function renderOption<T extends { id: number; name: string }>(
 /**
  * Шаблон списка жанров для select
  */
-export function renderGenreOptions(genres: Genre[], selectedId?: number): string {
+export function renderGenreOptions(genres: Genre[], selectedId?: ID): string {
   return genres.map((g) => renderOption(g, selectedId)).join('');
 }
 
@@ -83,9 +92,56 @@ export function renderGenreOptions(genres: Genre[], selectedId?: number): string
  */
 export function renderDirectorOptions(
   directors: Director[],
-  selectedId?: number
+  selectedId?: ID
 ): string {
   return directors.map((d) => renderOption(d, selectedId)).join('');
+}
+
+/**
+ * Шаблон чекбокса актёра
+ */
+export function renderActorCheckbox(
+  actor: Actor,
+  selectedIds: ID[] = []
+): string {
+  const checked = selectedIds.includes(actor.id) ? 'checked' : '';
+  return `
+    <div class="form-check">
+      <input
+        class="form-check-input actor-checkbox"
+        type="checkbox"
+        value="${actor.id}"
+        id="actor-${actor.id}"
+        ${checked}
+      />
+      <label class="form-check-label" for="actor-${actor.id}">
+        ${actor.name} (${actor.nationality}, ${actor.birthYear})
+      </label>
+    </div>
+  `;
+}
+
+/**
+ * Шаблон списка актёров для формы
+ */
+export function renderActorCheckboxes(
+  actors: Actor[],
+  selectedIds: ID[] = []
+): string {
+  return actors.map((a) => renderActorCheckbox(a, selectedIds)).join('');
+}
+
+/**
+ * Шаблон списка наград для select
+ */
+export function renderAwardOptions(
+  awards: Award[],
+  selectedId?: ID | null
+): string {
+  return awards.map((award) => {
+    const selected = award.id === selectedId ? 'selected' : '';
+    return `<option value="${award.id}" ${selected}>${award.title} (${award.year})</option>`;
+  }).join('');
 }
 
 /**
@@ -94,12 +150,16 @@ export function renderDirectorOptions(
 export function renderMovieForm(
   genres: Genre[],
   directors: Director[],
+  actors: Actor[],
+  awards: Award[],
   movie?: MovieWithRelations
 ): string {
   const isEdit = !!movie;
   const title = isEdit ? 'Редактировать фильм' : 'Добавить фильм';
   const buttonText = isEdit ? 'Сохранить изменения' : 'Добавить фильм';
   const buttonIcon = isEdit ? 'bi-pencil' : 'bi-plus-lg';
+
+  const selectedActorIds = movie?.actors?.map((a) => a.id) || [];
 
   return `
     <div class="row mt-5">
@@ -111,7 +171,7 @@ export function renderMovieForm(
           <div class="card-body">
             <form id="movieForm" class="needs-validation" novalidate>
               <input type="hidden" id="movieId" value="${movie?.id || ''}" />
-              
+
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label for="movieTitle" class="form-label">
@@ -143,7 +203,7 @@ export function renderMovieForm(
                   <div class="invalid-feedback">Выберите жанр</div>
                 </div>
               </div>
-              
+
               <div class="row">
                 <div class="col-md-4 mb-3">
                   <label for="movieYear" class="form-label">
@@ -177,7 +237,29 @@ export function renderMovieForm(
                   <div class="invalid-feedback">Выберите режиссёра</div>
                 </div>
               </div>
-              
+
+              <div class="mb-3">
+                <label for="movieAward" class="form-label">
+                  <i class="bi bi-trophy"></i> Награда (один-к-одному)
+                </label>
+                <select
+                  class="form-select"
+                  id="movieAward"
+                >
+                  <option value="">Без награды</option>
+                  ${renderAwardOptions(awards, movie?.award_id)}
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">
+                  <i class="bi bi-people"></i> Актёры (многие-ко-многим)
+                </label>
+                <div class="border border-secondary rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                  ${renderActorCheckboxes(actors, selectedActorIds)}
+                </div>
+              </div>
+
               <div class="mb-3">
                 <label for="movieDescription" class="form-label">
                   <i class="bi bi-text-paragraph"></i> Описание
@@ -190,7 +272,7 @@ export function renderMovieForm(
                 >${movie?.description || ''}</textarea>
                 <div class="invalid-feedback">Введите описание</div>
               </div>
-              
+
               <div class="mb-3">
                 <label for="moviePoster" class="form-label">
                   <i class="bi bi-image"></i> URL постера
@@ -203,7 +285,7 @@ export function renderMovieForm(
                   value="${movie?.poster || ''}"
                 />
               </div>
-              
+
               <div class="mb-3">
                 <label for="movieRating" class="form-label">
                   <i class="bi bi-star"></i> Рейтинг
@@ -218,7 +300,7 @@ export function renderMovieForm(
                   value="${movie?.rating || ''}"
                 />
               </div>
-              
+
               <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-danger">
                   <i class="bi ${buttonIcon}"></i> ${buttonText}

@@ -1,4 +1,15 @@
-import type { Movie, Genre, Director, CreateMovieDto, UpdateMovieDto } from '../types/models.js';
+import type {
+  Movie,
+  Genre,
+  Director,
+  Actor,
+  Award,
+  MovieActor,
+  CreateMovieDto,
+  UpdateMovieDto,
+  CreateMovieActorDto,
+  ID,
+} from '../types/models.js';
 
 const API_BASE_URL = 'http://localhost:3001';
 
@@ -120,7 +131,7 @@ export class MoviesApi extends ApiClient {
   /**
    * Получить фильм по ID
    */
-  async getById(id: number): Promise<Movie> {
+  async getById(id: ID): Promise<Movie> {
     return this.get<Movie>(`${this.endpoint}/${id}`);
   }
 
@@ -134,14 +145,14 @@ export class MoviesApi extends ApiClient {
   /**
    * Обновить фильм
    */
-  async update(id: number, data: UpdateMovieDto): Promise<Movie> {
+  async update(id: ID, data: UpdateMovieDto): Promise<Movie> {
     return this.put<Movie>(`${this.endpoint}/${id}`, data);
   }
 
   /**
    * Удалить фильм
    */
-  async deleteById(id: number): Promise<void> {
+  async deleteById(id: ID): Promise<void> {
     return super.delete(`${this.endpoint}/${id}`);
   }
 }
@@ -162,7 +173,7 @@ export class GenresApi extends ApiClient {
   /**
    * Получить жанр по ID
    */
-  async getById(id: number): Promise<Genre> {
+  async getById(id: ID): Promise<Genre> {
     return this.get<Genre>(`${this.endpoint}/${id}`);
   }
 }
@@ -183,7 +194,94 @@ export class DirectorsApi extends ApiClient {
   /**
    * Получить режиссера по ID
    */
-  async getById(id: number): Promise<Director> {
+  async getById(id: ID): Promise<Director> {
     return this.get<Director>(`${this.endpoint}/${id}`);
+  }
+}
+
+/**
+ * API клиент для работы с актёрами
+ */
+export class ActorsApi extends ApiClient {
+  private readonly endpoint = '/actors';
+
+  /**
+   * Получить всех актёров
+   */
+  async getAll(): Promise<Actor[]> {
+    return this.get<Actor[]>(this.endpoint);
+  }
+
+  /**
+   * Получить актёра по ID
+   */
+  async getById(id: ID): Promise<Actor> {
+    return this.get<Actor>(`${this.endpoint}/${id}`);
+  }
+}
+
+/**
+ * API клиент для работы со связями фильм-актёр
+ */
+export class MovieActorsApi extends ApiClient {
+  private readonly endpoint = '/movie_actors';
+
+  /**
+   * Получить все связи
+   */
+  async getAll(): Promise<MovieActor[]> {
+    return this.get<MovieActor[]>(this.endpoint);
+  }
+
+  /**
+   * Получить связи по movie_id
+   */
+  async getByMovieId(movieId: ID): Promise<MovieActor[]> {
+    return this.get<MovieActor[]>(`${this.endpoint}?movie_id=${movieId}`);
+  }
+
+  /**
+   * Создать связь фильм-актёр
+   */
+  async create(data: CreateMovieActorDto): Promise<MovieActor> {
+    return this.post<MovieActor>(this.endpoint, data);
+  }
+
+  /**
+   * Удалить связь
+   */
+  async deleteById(id: ID): Promise<void> {
+    return super.delete(`${this.endpoint}/${id}`);
+  }
+
+  /**
+   * Удалить все связи фильма
+   */
+  async deleteByMovieId(movieId: ID): Promise<void> {
+    const relations = await this.getByMovieId(movieId);
+    for (const relation of relations) {
+      await this.deleteById(relation.id);
+    }
+  }
+}
+
+/**
+ * API клиент для работы с наградами
+ */
+export class AwardsApi extends ApiClient {
+  private readonly endpoint = '/awards';
+
+  /**
+   * Получить все награды
+   */
+  async getAll(): Promise<Award[]> {
+    return this.get<Award[]>(this.endpoint);
+  }
+
+  /**
+   * Получить награду по ID
+   */
+  async getById(id: ID): Promise<Award> {
+    return this.get<Award>(`${this.endpoint}/${id}`);
   }
 }

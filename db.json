@@ -1,53 +1,53 @@
 {
   "genres": [
     {
-      "id": 1,
+      "id": "g1",
       "name": "Фантастика"
     },
     {
-      "id": 2,
+      "id": "g2",
       "name": "Боевик"
     },
     {
-      "id": 3,
+      "id": "g3",
       "name": "Драма"
     },
     {
-      "id": 4,
+      "id": "g4",
       "name": "Комедия"
     },
     {
-      "id": 5,
+      "id": "g5",
       "name": "Ужасы"
     }
   ],
   "directors": [
     {
-      "id": 1,
+      "id": "d1",
       "name": "Кристофер Нолан",
       "birthYear": 1970,
       "nationality": "Британско-американский"
     },
     {
-      "id": 2,
+      "id": "d2",
       "name": "Лана Вачовски",
       "birthYear": 1965,
       "nationality": "Американский"
     },
     {
-      "id": 3,
+      "id": "d3",
       "name": "Лилли Вачовски",
       "birthYear": 1967,
       "nationality": "Американский"
     },
     {
-      "id": 4,
+      "id": "d4",
       "name": "Джеймс Кэмерон",
       "birthYear": 1954,
       "nationality": "Канадский"
     },
     {
-      "id": 5,
+      "id": "d5",
       "name": "Квентин Тарантино",
       "birthYear": 1963,
       "nationality": "Американский"
@@ -55,34 +55,140 @@
   ],
   "movies": [
     {
-      "id": 1,
+      "id": "m1",
       "title": "Интерстеллар",
-      "genre_id": 1,
-      "director_id": 1,
+      "genre_id": "g1",
+      "director_id": "d1",
       "year": 2014,
       "description": "Фантастический фильм о путешествиях через червоточину",
       "poster": "Interstellar_2014.jpg",
-      "rating": 8.6
+      "rating": 8.6,
+      "award_id": "a1"
     },
     {
-      "id": 2,
+      "id": "m2",
       "title": "Матрица",
-      "genre_id": 1,
-      "director_id": 2,
+      "genre_id": "g1",
+      "director_id": "d2",
       "year": 1999,
       "description": "Хакер Нео узнаёт, что его мир — это симуляция",
       "poster": "Матрица.jpg",
-      "rating": 8.7
+      "rating": 8.7,
+      "award_id": "a2"
     },
     {
-      "id": 3,
+      "id": "m3",
       "title": "Аватар",
-      "genre_id": 1,
-      "director_id": 4,
+      "genre_id": "g1",
+      "director_id": "d4",
       "year": 2009,
       "description": "Солдат на планете Пандора оказывается между интересами людей и нави",
       "poster": "avatar.jpg",
-      "rating": 7.9
+      "rating": 7.9,
+      "award_id": "a3"
     }
-  ]
+  ],
+  "actors": [
+    {
+      "id": "act1",
+      "name": "Мэттью Макконахи",
+      "birthYear": 1969,
+      "nationality": "Американский"
+    },
+    {
+      "id": "act2",
+      "name": "Энн Хэтэуэй",
+      "birthYear": 1982,
+      "nationality": "Американская"
+    },
+    {
+      "id": "act3",
+      "name": "Киану Ривз",
+      "birthYear": 1964,
+      "nationality": "Канадский"
+    },
+    {
+      "id": "act4",
+      "name": "Лоренс Фишборн",
+      "birthYear": 1961,
+      "nationality": "Американский"
+    },
+    {
+      "id": "act5",
+      "name": "Сэм Уортингтон",
+      "birthYear": 1976,
+      "nationality": "Австралийский"
+    },
+    {
+      "id": "act6",
+      "name": "Зои Салдана",
+      "birthYear": 1978,
+      "nationality": "Американская"
+    },
+    {
+      "id": "act7",
+      "name": "Джон Дэвид Вашингтон",
+      "birthYear": 1984,
+      "nationality": "Американский"
+    },
+    {
+      "id": "act8",
+      "name": "Роберт Паттинсон",
+      "birthYear": 1986,
+      "nationality": "Британский"
+    }
+  ],
+  "movie_actors": [
+    {
+      "id": "ma1",
+      "movie_id": "m1",
+      "actor_id": "act1"
+    },
+    {
+      "id": "ma2",
+      "movie_id": "m1",
+      "actor_id": "act2"
+    },
+    {
+      "id": "ma3",
+      "movie_id": "m2",
+      "actor_id": "act3"
+    },
+    {
+      "id": "ma4",
+      "movie_id": "m2",
+      "actor_id": "act4"
+    },
+    {
+      "id": "ma5",
+      "movie_id": "m3",
+      "actor_id": "act5"
+    },
+    {
+      "id": "ma6",
+      "movie_id": "m3",
+      "actor_id": "act6"
+    }
+  ],
+  "awards": [
+    {
+      "id": "a1",
+      "title": "Оскар за лучшие визуальные эффекты",
+      "year": 2015,
+      "category": "Визуальные эффекты"
+    },
+    {
+      "id": "a2",
+      "title": "Оскар за лучший монтаж",
+      "year": 2000,
+      "category": "Монтаж"
+    },
+    {
+      "id": "a3",
+      "title": "Золотой глобус за лучший фильм",
+      "year": 2010,
+      "category": "Лучший фильм"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
