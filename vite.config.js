@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import { copyFileSync, mkdirSync, readdirSync } from 'fs';
 import { join } from 'path';
 
@@ -30,5 +31,5 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
-  plugins: [copyHtmlPlugin()],
+  plugins: [react(), copyHtmlPlugin()],
 });
